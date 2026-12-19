@@ -16,7 +16,7 @@ inline void make_bandit(entt::registry& reg, float x, float y) {
     auto entity = reg.create();
 
     reg.emplace<Position>(entity, x, y);
-    reg.emplace<Movement>(entity, 0.f, 0.f, 0.f, 3.f, 0.4f, false);
+    reg.emplace<Movement>(entity, 0.f, 0.f, 0.8f, 3.f, 0.4f);
     reg.emplace<WantMove>(entity, 0.f, 0.f);
     reg.emplace<MoveAndCollideWall>(entity);
 

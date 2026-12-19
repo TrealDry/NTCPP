@@ -28,9 +28,7 @@ public:
     void update(entt::registry& reg) override {
         auto view = reg.view<AIContainer, Position, Movement, WantMove, Sprite, RectHitbox>();
 
-        view.each([](auto entity, AIContainer& ai_cont, Position& pos, Movement& mov, 
-                          WantMove& want_mov, Sprite& spr, RectHitbox& hbox) 
-        {
+        view.each([](auto entity, AIContainer& ai_cont, Position& pos, Movement& mov, WantMove& want_mov, Sprite& spr, RectHitbox& hbox) {
 
         if (ai_cont.id == AIContainerID::none) return;
 
@@ -53,12 +51,10 @@ public:
                             ;  // выстрел!
                             ai_cont.timer = 20 + SDL_rand(5);
                         } else {
-                            mov.speed = 0.4f;
-
                             auto dir = get_dir(
                                 my_pos, target, SDL_randf() * 180.f - 90.f
                             );
-
+                            mov.set_velocity(dir.x, dir.y, 0.4f);
                             want_mov.normalized_x = dir.x;
                             want_mov.normalized_y = dir.y;
 
@@ -67,11 +63,10 @@ public:
                         }
                     // близкая дистанция
                     } else {
-                        mov.speed = 0.4f;
-
                         auto dir = get_dir(
                             target, my_pos, SDL_randf() * 20.f - 10.f
                         );
+                        mov.set_velocity(dir.x, dir.y, 0.4f);
                         want_mov.normalized_x = dir.x;
                         want_mov.normalized_y = dir.y;
 
@@ -83,11 +78,10 @@ public:
                     else if (target.x > my_pos.x) spr.flip = SDL_FLIP_NONE;
                     
                 } else if (SDL_rand(4) < 1) {
-                    mov.speed = 0.4f;
-
                     auto dir = ntcpp::vec2::normalize_angle(
                         ntcpp::vec2::deg_to_rad(SDL_randf() * 360.f)
                     );
+                    mov.set_velocity(dir.x, dir.y, 0.4f);
                     want_mov.normalized_x = dir.x;
                     want_mov.normalized_y = dir.y;
 
@@ -102,11 +96,10 @@ public:
             } else if (SDL_rand(10) < 1) {
                 // пока что никогда не выполняется!
                 // это дубликат кода выше!!
-                mov.speed = 0.4f;
-
                 auto dir = ntcpp::vec2::normalize_angle(
                     ntcpp::vec2::deg_to_rad(SDL_randf() * 360.f)
                 );
+                mov.set_velocity(dir.x, dir.y, 0.4f);
                 want_mov.normalized_x = dir.x;
                 want_mov.normalized_y = dir.y;
 
@@ -123,12 +116,10 @@ public:
         if (ai_cont.walk_timer > 0) {
             ai_cont.walk_timer -= 1;
 
-            mov.speed += 0.8;
-            if (mov.speed > 3) mov.speed = 3;
-
             if (ai_cont.walk_timer <= 0) {  // stop
                 ai_cont.walk_timer = 0;
-                mov.speed = 0.f;
+                want_mov.normalized_x = 0.f;
+                want_mov.normalized_y = 0.f;
             }
         }
 
@@ -137,14 +128,11 @@ public:
         SDL_FRect result;
 
         if (SDL_GetRectIntersectionFloat(&player_hitbox, &own_hitbox, &result)) {
-            mov.speed = 1.f;
-
             auto dir = get_dir(
                 ntcpp::obj_manager::get_instance().m_player.get_pos(),
                  {pos.x, pos.y}, 0.f
             );
-            want_mov.normalized_x = dir.x;
-            want_mov.normalized_y = dir.y;
+            mov.motion_add(dir.x, dir.y, 1.f);
         }
 
         });
