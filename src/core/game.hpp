@@ -28,7 +28,6 @@ namespace ntcpp {
         int m_current_fps = 0;
 
         sol::state m_lua_state;
-        std::string m_path_to_assets;
 
     public:
         static game& get_instance() {

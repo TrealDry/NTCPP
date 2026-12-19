@@ -19,6 +19,8 @@ cmake -B build -DBUILD_SHARED_LIBS=OFF
 cmake --build build
 ```
 
+> **Note:** For a standalone/release build, pass `-DUSE_SOURCE_ASSETS=OFF` to CMake (instead of using the hardcoded source path) and place the `assets/` folder next to the executable.
+
 ## License
 
 This project is licensed under the [MIT License](LICENSE.md).

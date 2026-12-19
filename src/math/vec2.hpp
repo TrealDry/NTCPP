@@ -37,8 +37,8 @@ namespace ntcpp {
             return std::atan2f(dy, dx);
         }
 
-        static vec2 normalize_angle(float angle) {
-            return {std::cos(angle), std::sin(angle)};
+        static vec2 normalize_angle(float rad_angle) {  // normalize dir vector
+            return {std::cos(rad_angle), std::sin(rad_angle)};
         }
 
         static float rad_to_deg(float angle) {

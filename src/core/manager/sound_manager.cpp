@@ -15,7 +15,7 @@ namespace ntcpp {
             };
         }
 
-        fs::path dir = fs::path("assets") / "sounds";
+        fs::path dir = fs::path(ASSETS_PATH) / "sounds";
 
         for (const auto& entry : fs::directory_iterator(dir)) {
             auto filename = entry.path().stem().string();

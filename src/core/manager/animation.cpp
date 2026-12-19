@@ -9,7 +9,7 @@ void animation_manager::init() {
     auto& game = ntcpp::game::get_instance();
     auto& state = game.m_lua_state;
 
-    sol::table anim_script = state.script_file(game.m_path_to_assets + "scripts/ntcpp.animation.lua");
+    sol::table anim_script = state.script_file(std::string(ASSETS_PATH) + "scripts/ntcpp.animation.lua");
     sol::protected_function load_script = anim_script["load"];
     load_script();
 }
