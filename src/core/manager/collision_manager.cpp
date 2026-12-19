@@ -1,3 +1,4 @@
+#include "SDL3/SDL_rect.h"
 #include "obj_manager.hpp"
 #include "collision_manager.hpp"
 #include "../../objects/terrain/wall/wall.hpp"
@@ -60,6 +61,19 @@ namespace ntcpp {
     bool collision_manager::has_floor(vec2 pos) {
         for (auto& _floor : obj_manager::get_instance().m_terrain.get_floors()) {
             if (_floor.get_pos() == pos) return true;
+        }
+
+        return false;
+    }
+
+    bool collision_manager::has_wall_line(vec2 src_pos, vec2 dest_pos) {
+        for (auto& _wall: obj_manager::get_instance().m_terrain.get_walls()) {
+            float x1 = src_pos.x, y1 = src_pos.y, x2 = dest_pos.x, y2 = dest_pos.y;
+            SDL_FRect global_hitbox = _wall.get_global_hitbox();
+
+            if (SDL_GetRectAndLineIntersectionFloat(&global_hitbox, &x1, &y1, &x2, &y2)) {
+                return true;
+            }
         }
 
         return false;

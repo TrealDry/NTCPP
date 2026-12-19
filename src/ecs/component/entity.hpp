@@ -9,4 +9,14 @@ struct Health {
 
 struct Entity {};
 
+enum class AIContainerID {
+    none, bandit
+};
+
+struct AIContainer {
+    AIContainerID id;
+    int timer;
+    int walk_timer;
+};
+
 #endif

@@ -5,7 +5,6 @@
 #include "../../core/manager/animation.hpp"
 
 #include "../component/visible.hpp"
-#include "../component/position.hpp"
 
 constexpr float c_delta_time_30_fps = 1.f / 30.f;
 
@@ -17,9 +16,9 @@ public:
 
         view.each([&](auto entity, Animation& anim, Sprite& spr) {
 
-        auto& clip = anim_manager.get_clip(anim.clip_id);
-
         if (anim.stop) return;
+
+        auto& clip = anim_manager.get_clip(anim.clip_id);
 
         anim.timer += c_delta_time_30_fps;
 

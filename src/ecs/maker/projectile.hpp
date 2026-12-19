@@ -23,7 +23,7 @@ inline void make_projectile(entt::registry& reg, float x, float y, float angle_r
     reg.emplace<WantMove>(entity, dir.x, dir.y);
     reg.emplace<JustMove>(entity);
     reg.emplace<Health>(entity, 1, 1, true);
-    reg.emplace<CircleHitbox>(entity, ntcpp::circle{0.f, 0.f, 2.f});
+    reg.emplace<CircleHitbox>(entity, ntcpp::circle{0.f, 0.f, 3.f});
     reg.emplace<Projectile>(entity, (unsigned char)1);
 
     reg.emplace<Sprite>(entity, 0, ntcpp::vec2::rad_to_deg(angle_rad));
