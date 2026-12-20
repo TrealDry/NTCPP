@@ -3,6 +3,10 @@
 struct WantMove {
     float normalized_x;
     float normalized_y;
+
+    inline bool on_move() {
+        return normalized_x != 0.f || normalized_y != 0.f;
+    }
 };
 
 struct Movement {
@@ -29,4 +33,6 @@ struct Movement {
 };
 
 struct JustMove {};
-struct MoveAndCollideWall {};
+struct MoveAndCollideWall {
+    bool bounce;
+};

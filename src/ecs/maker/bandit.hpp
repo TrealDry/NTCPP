@@ -18,7 +18,7 @@ inline void make_bandit(entt::registry& reg, float x, float y) {
     reg.emplace<Position>(entity, x, y);
     reg.emplace<Movement>(entity, 0.f, 0.f, 0.8f, 3.f, 0.4f);
     reg.emplace<WantMove>(entity, 0.f, 0.f);
-    reg.emplace<MoveAndCollideWall>(entity);
+    reg.emplace<MoveAndCollideWall>(entity, true);
 
     reg.emplace<Health>(entity, 4, 4, true);
     reg.emplace<RectHitbox>(entity, SDL_FRect{3.f, 3.f, 9.f, 9.f});
