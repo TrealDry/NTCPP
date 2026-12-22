@@ -1,5 +1,7 @@
 #pragma once
 
+#include <cstdint>
+
 #include "SDL3/SDL_rect.h"
 #include "SDL3/SDL_surface.h"
 
@@ -10,7 +12,7 @@ struct Sprite {
     SDL_FPoint origin;
     SDL_FlipMode flip;
     float rotation_deg;
-    unsigned char texture_id;
+    uint16_t texture_id;
     bool ignore_camera;
     char z_layer;
     bool hide;

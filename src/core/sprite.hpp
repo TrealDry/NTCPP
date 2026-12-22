@@ -29,8 +29,8 @@ namespace ntcpp {
         }
 
         void draw(SDL_Renderer* renderer, vec2 pos, bool ignore_camera = false) {
-            auto texture = texture_manager::get_instance().get_texture(m_sprite_data.second);
-            if (!texture.has_value()) return;
+            auto* texture = texture_manager::get_instance().get_texture(m_sprite_data.second);
+            if (texture == nullptr) return;
 
             vec2 pos_with_origin = pos - m_origin;
 
@@ -57,7 +57,7 @@ namespace ntcpp {
             center.y = m_origin.y;
 
             SDL_RenderTextureRotated(
-                renderer, texture.value(),
+                renderer, texture,
                 &m_sprite_data.first, &dst,
                 m_angle_deg, &center, m_flip
             );

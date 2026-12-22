@@ -2,13 +2,14 @@
 
 #include <string>
 #include <vector>
+#include <cstdint>
 #include <unordered_map>
 
 #include "SDL3/SDL_rect.h"
 
 struct sprite_data {
     SDL_FRect src;
-    unsigned char id;
+    uint16_t id;
 };
 
 struct animation_data {

@@ -1,7 +1,7 @@
-#ifndef NUCLEAR_THRONE_CPP_TEXTURE_MANAGER_HPP
-#define NUCLEAR_THRONE_CPP_TEXTURE_MANAGER_HPP
+#pragma once
 
 #include <array>
+#include <cstdint>
 #include <optional>
 #include <filesystem>
 #include <unordered_map>
@@ -13,7 +13,7 @@
 namespace fs = std::filesystem;
 
 namespace ntcpp {
-    using sprite_data = std::pair<SDL_FRect, unsigned char>;
+    using sprite_data = std::pair<SDL_FRect, uint16_t>;
 
     class texture_manager {
     public:
@@ -28,17 +28,15 @@ namespace ntcpp {
         std::optional<status> init(SDL_Renderer* renderer);
 
         std::optional<sprite_data> get_sprite(const std::string& name);
-        std::optional<SDL_Texture*> get_texture(unsigned char index);
+        SDL_Texture* get_texture(uint16_t index);
 
     private:
         std::unordered_map<std::string, sprite_data> m_sprites = {};
-        std::array<SDL_Texture*, 256> m_textures = {};
+        std::array<SDL_Texture*, UINT16_MAX> m_textures = {};
 
     private:
         texture_manager() {}
 
-        bool json_parse(const fs::path& path_to_file, unsigned char texture_index);
+        bool json_parse(const fs::path& path_to_file, uint16_t texture_index);
     };
 }
-
-#endif

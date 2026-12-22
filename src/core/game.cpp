@@ -7,6 +7,7 @@
 #include "manager/obj_manager.hpp"
 #include "manager/debug_manager.hpp"
 #include "manager/input_manager.hpp"
+#include "manager/render_manager.hpp"
 #include "manager/sound_manager.hpp"
 #include "manager/texture_manager.hpp"
 
@@ -43,6 +44,8 @@ namespace ntcpp {
     void game::draw() {
         obj_manager::get_instance().draw(m_renderer);
         ecs_manager::get_instance().draw();
+        
+        render_manager::get_instance().render();
     }
 
     void game::reset_mouse_buttons() {

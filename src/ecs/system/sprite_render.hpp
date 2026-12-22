@@ -2,6 +2,7 @@
 
 #include "../../core/camera.hpp"
 #include "../../core/game.hpp"
+#include "../../core/manager/render_manager.hpp"
 #include "../../core/manager/texture_manager.hpp"
 
 #include "template/ecs_system.hpp"
@@ -12,20 +13,12 @@
 class sprite_render_system : public ecs_system {
 public:
     void update(entt::registry& reg) override {
-        reg.sort<Sprite>([](const auto& lhs, const auto& rhs) {
-            return lhs.z_layer < rhs.z_layer;
-        });
-
         auto view = reg.view<Position, Sprite>();
-        view.use<Sprite>();
 
         SDL_Renderer* render = ntcpp::game::get_instance().m_renderer;
 
         view.each([&](auto entity, const Position& pos, const Sprite& spr) {
             if (spr.hide) return;
-
-            auto texture = ntcpp::texture_manager::get_instance().get_texture(spr.texture_id);
-            if (!texture.has_value()) return;
 
             SDL_FPoint offseted_pos{
                 pos.x - spr.origin.x, pos.y - spr.origin.y
@@ -49,10 +42,10 @@ public:
                 };
             }
 
-            SDL_RenderTextureRotated(
-                render, texture.value(), &spr.texture_rect,
-                &dst, spr.rotation_deg, &spr.origin, spr.flip
-            );
+            ntcpp::render_manager::get_instance().push({
+                spr.texture_rect, dst, spr.origin, 
+                spr.flip, spr.rotation_deg, spr.texture_id, spr.z_layer
+            });
         });
     }
 };

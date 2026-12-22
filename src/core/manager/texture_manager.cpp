@@ -1,5 +1,6 @@
 #include "texture_manager.hpp"
 #include "nlohmann/json.hpp"
+#include <cstdint>
 
 #define QOI_IMPLEMENTATION
 #include "qoi.h"
@@ -12,7 +13,7 @@ using json = nlohmann::json;
 namespace ntcpp {
     std::optional<status> texture_manager::init(SDL_Renderer* renderer) {
         fs::path dir = fs::path(ASSETS_PATH) / "textures";
-        std::unordered_map<unsigned char, std::pair<fs::path, fs::path>> texture_pairs;
+        std::unordered_map<uint16_t, std::pair<fs::path, fs::path>> texture_pairs;
 
         if (!fs::exists(dir) || !fs::is_directory(dir)) {
             return status{
@@ -26,7 +27,7 @@ namespace ntcpp {
 
             if (filename == ".gitkeep") continue;
 
-            unsigned char index = std::atoi(filename.c_str());
+            uint16_t index = std::atoi(filename.c_str());
 
             if (texture_pairs.find(index) != texture_pairs.end()) {  // if index exist
                 if (ext == ".json") {
@@ -81,13 +82,11 @@ namespace ntcpp {
         return m_sprites[name];
     }
 
-    std::optional<SDL_Texture*> texture_manager::get_texture(unsigned char index) {
-        if (!m_textures[index]) return std::nullopt;
-
+    SDL_Texture* texture_manager::get_texture(uint16_t index) {
         return m_textures[index];
     }
 
-    bool texture_manager::json_parse(const fs::path& path_to_file, unsigned char texture_index) {
+    bool texture_manager::json_parse(const fs::path& path_to_file, uint16_t texture_index) {
         std::ifstream f(path_to_file.string());
         json data = json::parse(f);
 

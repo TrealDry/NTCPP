@@ -30,9 +30,6 @@ void ecs_manager::init() {
     m_draw_systems.push_back(std::make_unique<hitbox_render_system>());
 
     make_bandit(m_registry, 0.f, 0.f);
-    // auto test_entity = m_registry.create();
-    // m_registry.emplace<Position>(test_entity, 0.f, 0.f);
-    // m_registry.emplace<RectHitbox>(test_entity, SDL_FRect{0.f, 0.f, 0.f, 0.f});
 }
 
 void ecs_manager::update() {

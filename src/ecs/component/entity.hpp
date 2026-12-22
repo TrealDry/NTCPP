@@ -19,4 +19,6 @@ struct AIContainer {
     int walk_timer;
 };
 
+struct Weapon {};
+
 #endif
