@@ -1,5 +1,6 @@
-#ifndef NUCLEAR_THRONE_CPP_ENTITY_HPP
-#define NUCLEAR_THRONE_CPP_ENTITY_HPP
+#pragma once
+
+#include <cstdint>
 
 struct Health {
     int value;
@@ -19,6 +20,10 @@ struct AIContainer {
     int walk_timer;
 };
 
-struct Weapon {};
-
-#endif
+struct Weapon {  // on floor
+    uint16_t id;
+};
+struct WeaponContainer {  // for player
+    uint16_t first;
+    uint16_t second;
+};

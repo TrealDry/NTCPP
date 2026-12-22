@@ -8,6 +8,7 @@
 #include "system/velocity_calc.hpp"
 #include "system/sprite_render.hpp"
 #include "system/hitbox_render.hpp"
+#include "system/weapon_render.hpp"
 #include "system/move_and_collide_wall.hpp"
 
 #include "maker/bandit.hpp"
@@ -27,6 +28,7 @@ void ecs_manager::init() {
 
     // draw
     m_draw_systems.push_back(std::make_unique<sprite_render_system>());
+    m_draw_systems.push_back(std::make_unique<weapon_render_system>());
     m_draw_systems.push_back(std::make_unique<hitbox_render_system>());
 
     make_bandit(m_registry, 0.f, 0.f);

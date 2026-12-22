@@ -62,4 +62,29 @@ struct Animation {
     {
         ;
     }
+
+    void change_anim(uint32_t clip_id, uint32_t current_frame = 0) {
+        clip_id = clip_id;
+        current_frame = current_frame;
+        timer = 0.f;
+    }
+};
+
+struct WeaponViewer {  // for enemy
+    SDL_FRect texture_rect;
+    SDL_FPoint origin;
+    uint16_t texture_id;
+    float angle_deg;
+    float wkick;
+    bool right;
+
+    WeaponViewer(
+        const std::string& name, SDL_FPoint origin = {0.f, 0.f},
+        float angle_deg = 0.f
+    ) : origin(origin), angle_deg(angle_deg), wkick(0.f) {
+        if (auto spr_data = ntcpp::texture_manager::get_instance().get_sprite(name)) {
+            texture_rect = spr_data->first;
+            texture_id = spr_data->second;
+        }
+    }
 };

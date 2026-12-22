@@ -23,12 +23,19 @@ inline ntcpp::vec2 get_dir(ntcpp::vec2 src, ntcpp::vec2 dst, float deg_offset) {
     );
 }
 
+inline float get_angle_deg(ntcpp::vec2 normalized) {
+    return ntcpp::vec2::rad_to_deg(std::atan2(normalized.y, normalized.x));
+}
+
 class ai_container_system : public ecs_system {
 public:
     void update(entt::registry& reg) override {
-        auto view = reg.view<AIContainer, Position, Movement, WantMove, Sprite, RectHitbox>();
+        auto view = reg.view<AIContainer, Position, Movement, WantMove, Sprite, RectHitbox, WeaponViewer>();
 
-        view.each([](auto entity, AIContainer& ai_cont, Position& pos, Movement& mov, WantMove& want_mov, Sprite& spr, RectHitbox& hbox) {
+        view.each([](
+            auto entity, AIContainer& ai_cont, Position& pos, Movement& mov, 
+            WantMove& want_mov, Sprite& spr, RectHitbox& hbox, WeaponViewer& wep_view
+        ) {
 
         if (ai_cont.id == AIContainerID::none) return;
 
@@ -59,7 +66,7 @@ public:
                             want_mov.normalized_y = dir.y;
 
                             ai_cont.walk_timer = 10 + SDL_rand(10);
-                            // TODO gunangle = dir
+                            wep_view.angle_deg = get_angle_deg(dir);
                         }
                     // близкая дистанция
                     } else {
@@ -71,11 +78,17 @@ public:
                         want_mov.normalized_y = dir.y;
 
                         ai_cont.walk_timer = 40 + SDL_rand(10);
-                        // TODO gunangle = dir
+                        wep_view.angle_deg = get_angle_deg(dir);
                     }
 
-                    if (target.x < my_pos.x) spr.flip = SDL_FLIP_HORIZONTAL;
-                    else if (target.x > my_pos.x) spr.flip = SDL_FLIP_NONE;
+                    if (target.x < my_pos.x) {
+                        spr.flip = SDL_FLIP_HORIZONTAL;
+                        wep_view.right = true;
+                    }
+                    else if (target.x > my_pos.x) {
+                        spr.flip = SDL_FLIP_NONE;
+                        wep_view.right = false;
+                    }
                     
                 } else if (SDL_rand(4) < 1) {
                     auto dir = ntcpp::vec2::normalize_angle(
@@ -88,10 +101,16 @@ public:
                     ai_cont.walk_timer = 20 + SDL_rand(10);
 
                     ai_cont.timer = ai_cont.walk_timer + 10 + SDL_rand(30);
-                    // TODO gunangle = dir
+                    wep_view.angle_deg = get_angle_deg(dir);
 
-                    if (dir.x > 0) spr.flip = SDL_FLIP_NONE;
-                    else if (dir.x < 0) spr.flip = SDL_FLIP_HORIZONTAL;
+                    if (dir.x > 0) {
+                        spr.flip = SDL_FLIP_NONE;
+                        wep_view.right = false;
+                    }
+                    else if (dir.x < 0) {
+                        spr.flip = SDL_FLIP_HORIZONTAL;
+                        wep_view.right = true;
+                    }
                 }
             } else if (SDL_rand(10) < 1) {
                 // пока что никогда не выполняется!
@@ -106,10 +125,16 @@ public:
                 ai_cont.walk_timer = 20 + SDL_rand(10);
 
                 ai_cont.timer = ai_cont.walk_timer + 10 + SDL_rand(30);
-                // TODO gunangle = dir
+                wep_view.angle_deg = get_angle_deg(dir);
 
-                if (dir.x > 0) spr.flip = SDL_FLIP_NONE;
-                else if (dir.x < 0) spr.flip = SDL_FLIP_HORIZONTAL;
+                if (dir.x > 0) {
+                    spr.flip = SDL_FLIP_NONE;
+                    wep_view.right = false;
+                }
+                else if (dir.x < 0) {
+                    spr.flip = SDL_FLIP_HORIZONTAL;
+                    wep_view.right = true;
+                }
             }
         }
 

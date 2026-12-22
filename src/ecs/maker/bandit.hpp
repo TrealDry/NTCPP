@@ -24,8 +24,10 @@ inline void make_bandit(entt::registry& reg, float x, float y) {
     reg.emplace<RectHitbox>(entity, SDL_FRect{3.f, 3.f, 9.f, 9.f});
     reg.emplace<AIContainer>(entity, AIContainerID::bandit, 30 + SDL_rand(90), 0);
 
-    reg.emplace<Sprite>(entity);
+    reg.emplace<Sprite>(entity, 1);
     reg.emplace<Animation>(
         entity, animation_manager::get_instance().get_clip_idx("bandit_idle")
     );
+
+    reg.emplace<WeaponViewer>(entity, "sprBanditGun_0", SDL_FPoint{8.f, 2.f}, SDL_randf() * 360.f);
 }
